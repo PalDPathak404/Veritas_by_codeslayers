@@ -1,36 +1,162 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Veritas - AI-Powered Analysis & Reporting Platform
 
-## Getting Started
+A comprehensive Next.js application with integrated Python backend for advanced data analysis, AI insights, and automated reporting.
 
-First, run the development server:
+## Project Overview
+
+Veritas is a full-stack application designed to process, analyze, and generate intelligent reports from various data sources. It combines a modern Next.js frontend with a Python-based backend featuring:
+
+- **AI-Powered Analytics**: Integration with Gemini API for intelligent data analysis
+- **Face ID Authentication**: Secure user authentication system
+- **Interactive Dashboards**: Real-time data visualization and insights
+- **PDF Processing**: Document extraction and analysis capabilities
+- **Multi-engine Processing**: Reality and Expectation engines for gap analysis
+- **Comprehensive Reporting**: Automated report generation and sentiment analysis
+
+## Prerequisites
+
+- Node.js (v16 or higher)
+- Python 3.8+
+- npm or yarn package manager
+- MongoDB (for database operations)
+
+## Installation
+
+### Frontend Setup
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# Navigate to project root
+cd daiict
+
+# Install dependencies
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Backend Setup (Python)
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+```bash
+# Navigate to legacy_python directory
+cd legacy_python
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# Create virtual environment
+python -m venv venv
 
-## Learn More
+# Activate virtual environment
+# On Windows:
+venv\Scripts\activate
+# On macOS/Linux:
+source venv/bin/activate
 
-To learn more about Next.js, take a look at the following resources:
+# Install Python dependencies
+pip install -r requirements.txt
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Running the Application
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Development Mode
 
-## Deploy on Vercel
+```bash
+# Start Next.js development server (from project root)
+npm run dev
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The application will be available at [http://localhost:3000](http://localhost:3000)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Backend Services
+
+```bash
+# From legacy_python directory
+python main_pipeline.py
+```
+
+## Project Structure
+
+```
+daiict/
+├── src/                          # Next.js frontend source
+│   ├── app/                      # Next.js app directory
+│   ├── components/               # React components
+│   ├── lib/                      # Utility functions and DB access
+│   ├── models/                   # Data models
+│   └── scripts/                  # Setup and verification scripts
+├── legacy_python/                # Python backend services
+│   ├── backend/                  # Core backend logic
+│   │   ├── ai_assistant.py       # AI integration
+│   │   ├── auth/                 # Authentication module
+│   │   ├── expectation_engine/   # Analysis engine
+│   │   ├── gap_analyzer/         # Gap analysis
+│   │   └── reality_engine/       # Data processing engine
+│   ├── features/                 # Feature extraction and processing
+│   ├── main_pipeline.py          # Main data processing pipeline
+│   └── requirements.txt          # Python dependencies
+├── data/                         # Data storage
+│   ├── mock/                     # Mock data for testing
+│   └── processed/                # Processed analysis results
+└── public/                       # Static assets
+```
+
+## Configuration
+
+Create a `.env.local` file in the project root with required environment variables:
+
+```
+NEXT_PUBLIC_API_URL=http://localhost:3000
+DATABASE_URL=mongodb://localhost:27017/veritas
+GEMINI_API_KEY=your_api_key_here
+```
+
+## Key Features
+
+- **Authentication**: Secure login with Face ID support
+- **Data Processing**: Advanced PDF and document analysis
+- **Analytics Dashboard**: Interactive visualization of processed data
+- **Report Generation**: Automated creation of analysis reports
+- **API Endpoints**: RESTful API for data access and manipulation
+
+## Database
+
+The application uses MongoDB for data storage. Seed initial data:
+
+```bash
+npm run seed-data
+npm run seed-user
+```
+
+## Troubleshooting
+
+### Health Check
+```bash
+python legacy_python/verify_project_health.py
+```
+
+### Database Connection
+```bash
+node scripts/verify-db-connection.js
+```
+
+## Development Notes
+
+- Frontend changes auto-reload in development mode
+- Python backend requires manual restart for code changes
+- Mock data available in `data/mock/` for testing
+- Check `legacy_python/health_check_log.txt` for backend diagnostics
+
+## Build & Deployment
+
+```bash
+# Build for production
+npm run build
+
+# Start production server
+npm start
+```
+
+## Support & Documentation
+
+- See `legacy_python/JUDGES_README.md` for detailed system documentation
+- Check `legacy_python/SHOWCASE_GUIDE.md` for feature showcase
+- Review individual component README files for specific modules
+
+## License
+
+This project is proprietary and confidential.

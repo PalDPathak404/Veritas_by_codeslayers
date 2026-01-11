@@ -1,8 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import { createRequire } from 'module';
-const require = createRequire(import.meta.url);
-const pdf = require('pdf-parse');
+import { parsePdf } from '../pdf-parse-wrapper.js';
 
 /**
  * @typedef {Object} FinancialPromise
@@ -138,7 +136,9 @@ export class ExpectationEngine {
     async extractFromPdf(filePath) {
         try {
             const dataBuffer = fs.readFileSync(filePath);
-            const data = await pdf(dataBuffer);
+            
+            // Use wrapper function to parse PDF
+            const data = await parsePdf(dataBuffer);
             const text = data.text.replace(/\s+/g, ' ').trim();
 
             const filename = path.basename(filePath);

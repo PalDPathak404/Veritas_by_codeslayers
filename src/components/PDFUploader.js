@@ -36,6 +36,7 @@ export function PDFUploader({ onExtractionComplete }) {
     const handleFiles = async (file) => {
         if (file.type !== 'application/pdf') {
             setUploadStatus('error');
+            setIsUploading(false);
             return;
         }
 
@@ -51,14 +52,24 @@ export function PDFUploader({ onExtractionComplete }) {
                 body: formData,
             });
 
-            if (!response.ok) throw new Error('Upload failed');
+            if (!response.ok) {
+                const errorData = await response.json().catch(() => ({ error: 'Upload failed' }));
+                throw new Error(errorData.error || errorData.details || 'Upload failed');
+            }
 
             const result = await response.json();
+            
+            // Check if response contains an error
+            if (result.error) {
+                throw new Error(result.error || result.details || 'Processing failed');
+            }
+            
             setUploadStatus('success');
             if (onExtractionComplete) onExtractionComplete(result);
         } catch (error) {
-            console.error(error);
+            console.error('Upload error:', error);
             setUploadStatus('error');
+            // Error will be displayed in the UI below
         } finally {
             setIsUploading(false);
         }
@@ -97,6 +108,16 @@ export function PDFUploader({ onExtractionComplete }) {
                         <div>
                             <p className="font-bold text-white">Analyzing Contract...</p>
                             <p className="text-sm text-muted">Extracting financial promises via OCR</p>
+                        </div>
+                    </>
+                ) : uploadStatus === 'error' ? (
+                    <>
+                        <div style={{ width: '48px', height: '48px', background: 'rgba(239, 68, 68, 0.15)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ef4444' }}>
+                            <AlertCircle size={24} />
+                        </div>
+                        <div>
+                            <p className="font-bold text-white">Upload Failed</p>
+                            <p className="text-sm text-muted">Please try again with a valid PDF file</p>
                         </div>
                     </>
                 ) : uploadStatus === 'success' ? (

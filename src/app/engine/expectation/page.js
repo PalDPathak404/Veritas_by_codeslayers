@@ -92,7 +92,7 @@ export default function ExpectationEnginePage() {
                                         <div className="flex-row gap-md" style={{ display: 'flex' }}>
                                             <div>
                                                 <p className="text-xs text-muted uppercase">Confidence</p>
-                                                <p style={{ color: '#34d399', fontFamily: 'monospace', fontWeight: 'bold' }}>{(item.promise_confidence * 100).toFixed(0)}%</p>
+                                                <p style={{ color: '#34d399', fontFamily: 'monospace', fontWeight: 'bold' }}>{((item.promise_confidence || item.extraction_confidence || 0) * 100).toFixed(0)}%</p>
                                             </div>
                                             <div>
                                                 <p className="text-xs text-muted uppercase">Risk Level</p>

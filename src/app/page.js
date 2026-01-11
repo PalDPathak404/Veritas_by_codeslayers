@@ -1,6 +1,7 @@
 import { pipeline } from '@/lib/engines/pipeline';
 import { LayoutDashboard, AlertOctagon, TrendingUp, Users, ArrowRight, Activity, Calendar, CheckCircle, Server } from 'lucide-react';
 import Link from 'next/link';
+import { TimeRangeSelector } from '@/components/TimeRangeSelector';
 
 export default async function Dashboard() {
   let data = [];
@@ -35,7 +36,8 @@ export default async function Dashboard() {
             Real-time mis-selling detection analysis
           </p>
         </div>
-        <div className="flex-row gap-sm" style={{ display: 'flex' }}>
+        <div className="flex-row gap-sm items-center" style={{ display: 'flex' }}>
+          <TimeRangeSelector />
           <button className="btn btn-secondary">
             <Calendar size={16} />
             Export Report
@@ -53,6 +55,7 @@ export default async function Dashboard() {
           value={totalProducts}
           icon={LayoutDashboard}
           trend="+12% vs last week"
+          subLabel="Across Mutual Funds, Insurance"
         />
         <StatCard
           title="Critical Alerts"
@@ -157,7 +160,7 @@ export default async function Dashboard() {
   );
 }
 
-function StatCard({ title, value, icon: Icon, isWarning, trend }) {
+function StatCard({ title, value, icon: Icon, isWarning, trend, subLabel }) {
   return (
     <div className={`card ${isWarning ? 'warning-glow' : 'glass'}`} style={isWarning ? { borderColor: 'rgba(239, 68, 68, 0.3)', backgroundColor: 'rgba(239, 68, 68, 0.05)' } : {}}>
       <div style={{ position: 'absolute', top: 0, right: 0, padding: '1rem', opacity: 0.05 }}>
@@ -171,6 +174,11 @@ function StatCard({ title, value, icon: Icon, isWarning, trend }) {
           </div>
         </div>
         <h3 className="text-4xl text-white font-bold">{value}</h3>
+        {subLabel && (
+          <p className="text-xs text-muted" style={{ marginTop: '0.25rem' }}>
+            {subLabel}
+          </p>
+        )}
         {trend && (
           <p className="text-xs font-bold" style={{ marginTop: '0.5rem', color: isWarning ? '#ef4444' : '#34d399' }}>
             {trend}
